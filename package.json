@@ -1,0 +1,22 @@
+{
+  "name": "paseo-plugin-dev",
+  "version": "0.1.0",
+  "description": "A dev Paseo daemon per worktree, for building Paseo plugins",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "paseo-plugin-dev": "bin/paseo-plugin-dev.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    ".claude-plugin/"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'"
+  }
+}

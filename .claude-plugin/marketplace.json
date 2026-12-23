@@ -1,0 +1,13 @@
+{
+  "name": "paseo-plugin-dev",
+  "owner": {
+    "name": "paseo-posse"
+  },
+  "plugins": [
+    {
+      "name": "paseo-plugin-dev",
+      "source": "./",
+      "description": "Build and check a Paseo plugin against its worktree's own dev daemon."
+    }
+  ]
+}

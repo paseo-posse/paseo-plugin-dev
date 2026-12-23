@@ -1,0 +1,5 @@
+{
+  "id": "dev-daemon-example",
+  "name": "Dev daemon example",
+  "requirements": { "paseo": ">=0.22.3" }
+}

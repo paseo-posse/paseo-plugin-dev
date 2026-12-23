@@ -1,0 +1,5 @@
+{
+  "name": "paseo-plugin-dev",
+  "version": "0.1.0",
+  "description": "Build and check a Paseo plugin against its worktree's own dev daemon."
+}

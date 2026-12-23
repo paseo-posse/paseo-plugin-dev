@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Fixed dates and author, so every reset gives the same commits.
+export GIT_AUTHOR_DATE="2026-01-01T12:00:00Z" GIT_COMMITTER_DATE="2026-01-01T12:00:00Z"
+export GIT_AUTHOR_NAME=Fixture GIT_AUTHOR_EMAIL=fixture@example.com
+export GIT_COMMITTER_NAME=Fixture GIT_COMMITTER_EMAIL=fixture@example.com
+
+repo="$FIXTURE_DIR/sample-app"
+git init -q -b main "$repo"
+echo "# Sample app" > "$repo/README.md"
+git -C "$repo" add -A
+git -C "$repo" -c commit.gpgsign=false commit -q -m "Start the sample app"
+
+paseo project create "$repo"
+paseo workspace create --isolation local --path "$repo" --title "Sample app"

@@ -1,0 +1,6 @@
+[tools]
+node = "26.3.0"
+
+[tasks.test]
+description = "Run the unit tests"
+run = "npm test"

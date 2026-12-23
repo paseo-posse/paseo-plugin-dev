@@ -1,0 +1,9 @@
+{
+  "worktree": {
+    "setup": ["npm install", "npx --no paseo-plugin-dev setup"],
+    "teardown": "npx --no paseo-plugin-dev teardown"
+  },
+  "scripts": {
+    "dev-daemon": { "type": "service", "command": "npx --no paseo-plugin-dev run" }
+  }
+}
