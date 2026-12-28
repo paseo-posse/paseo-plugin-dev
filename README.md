@@ -58,6 +58,15 @@ After an edit, load it into the running dev daemon:
 paseo --home "$PWD/.paseo-dev" plugin reload <plugin id>
 ```
 
+From Paseo 0.23, an open page stops the plugin and asks again whenever its client code has changed.
+**Allow** runs the new code. **Don't allow**, or closing the prompt, blocks the plugin in that
+browser, later versions included, until you allow it again under **Plugins**.
+
+To skip the prompts while you work on the UI, open the dev daemon's URL in a browser and turn on
+**Settings → General → Run plugins without asking** there. Don't turn it on in your main Paseo app:
+it covers every host that app connects to, not just the dev one. The browser saves it per URL, so
+turn it on again when the port changes.
+
 `reset` keeps the daemon's server id and keys. With new ones, the phone app and open browser tabs
 that know the old daemon get stuck.
 
