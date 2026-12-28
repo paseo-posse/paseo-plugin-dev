@@ -31,12 +31,18 @@ Run `paseo` commands outside a command sandbox if they fail with a permission er
    paseo --home "$PWD/.paseo-dev" plugin reload <plugin id>
    ```
 
-   Without `--home`, the command reaches the main daemon. The open page picks up the new code by
-   itself.
+   Without `--home`, the command reaches the main daemon. From Paseo 0.23, an open page asks for
+   approval again before it runs changed client code (see step 4).
 3. Confirm with `npx --no paseo-plugin-dev status`. If the plugin didn't start, read
    `paseo --home "$PWD/.paseo-dev" plugin logs <plugin id>`.
-4. For a UI change, open the URL in a browser and look. The first visit asks whether to allow the
-   plugin: leave that to the user, unless they have said you may.
+4. For a UI change, open the URL in a browser and look. The page asks whether to allow the plugin on
+   the first visit and, from Paseo 0.23, after each reload that changed its client code. Until
+   someone allows it, the new code isn't running. Leave the prompt to the user, unless they have said
+   you may answer it. Don't close it: that blocks the plugin in that browser.
+
+   If the prompts get in the way, suggest that the user turns on **Settings → General → Run plugins
+   without asking** on the dev daemon's page. Never turn it on in their main Paseo app, where it
+   covers every host. A new port needs it turned on again.
 
 An agent run in the dev daemon uses the user's real login and costs tokens. Ask before running one.
 

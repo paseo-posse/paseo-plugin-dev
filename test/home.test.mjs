@@ -67,7 +67,11 @@ test("a wipe keeps only the daemon's identity and the kit's own files", () => {
   writeFileSync(join(home, "server-id"), "srv_1");
   writeFileSync(join(home, "daemon-keypair.json"), "{}");
   writeFileSync(join(home, "kit.lock"), "");
-  writeFileSync(join(home, "paseo.db"), "");
+  for (const name of ["paseo.db", "paseo.db-wal", "paseo.db-shm"]) {
+    writeFileSync(join(home, name), "");
+  }
+  mkdirSync(join(home, "plugin-data", "my-plugin"), { recursive: true });
+  writeFileSync(join(home, "plugin-data", "my-plugin", "state.db"), "");
   mkdirSync(join(home, "fixture"));
   wipeHome(home);
   assert.deepEqual(readdirSync(home).sort(), [
