@@ -38,7 +38,9 @@ Run `paseo` commands outside a command sandbox if they fail with a permission er
 4. For a UI change, open the URL in a browser and look. The page asks whether to allow the plugin on
    the first visit and, from Paseo 0.23, after each reload that changed its client code. Until
    someone allows it, the new code isn't running. Leave the prompt to the user, unless they have said
-   you may answer it. Don't close it: that blocks the plugin in that browser.
+   you may answer it. Don't close it: like **Don't allow**, that blocks the plugin in that browser. A
+   blocked plugin gets no more prompts, and its new code doesn't run, until the user allows it again
+   under **Plugins**. `status` can still say `running`.
 
    If the prompts get in the way, suggest that the user turns on **Settings → General → Run plugins
    without asking** on the dev daemon's page. Never turn it on in their main Paseo app, where it
